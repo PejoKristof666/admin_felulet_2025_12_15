@@ -1,0 +1,26 @@
+#tableCucc{
+    margin: 0px;
+}
+
+#formCucc{
+    background-color: black;
+    margin-left: 25%;
+    margin-top: 15px;
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+#Butt{
+    margin-top: 5px;
+    margin-bottom: 5px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 5px;
+    background-color: darkgray;
+    color: black;
+    width: auto;
+    box-shadow: white 2px 2px 2px;
+}
+

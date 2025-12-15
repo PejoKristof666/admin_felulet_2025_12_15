@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürlap</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+            <table class="table table-dark table-striped table-bordered align-middle text-center" id="tableCucc">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Dolgozó vezetékneve</th>
+                        <th>Dolgozó keresztneve</th>
+                        <th>E-mail cím</th>
+                        <th>Telefonszám</th>
+                        <th>Beosztás</th>
+                        <th>Aktív állomány</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Békés</strong></td>
+                        <td><strong>Csaba</strong></td>
+                        <td><strong>bekcsa80@gmail.com</strong></td>
+                        <td><strong>123-4567</strong></td>
+                        <td><strong>Fullstack fejlesztő</strong></td>
+                        <td><input class="checkboxAll" type="checkbox"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bármi</strong></td>
+                        <td><strong>Áron</strong></td>
+                        <td><strong>barmiaron@gmail.com</strong></td>
+                        <td><strong>999-9999</strong></td>
+                        <td><strong>Projekt leader</strong></td>
+                        <td><input class="checkboxAll" type="checkbox"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Minta</strong></td>
+                        <td><strong>Márton</strong></td>
+                        <td><strong>mintamarci@gmail.com</strong></td>
+                        <td><strong>111-1111</strong></td>
+                        <td><strong>Adatbázis tudós</strong></td>
+                        <td><input class="checkboxAll" type="checkbox"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Szikla</strong></td>
+                        <td><strong>Szilárd</strong></td>
+                        <td><strong>sz-szilard@gmail.com</strong></td>
+                        <td><strong>444-5555</strong></td>
+                        <td><strong>BackEnd fejlesztő</strong></td>
+                        <td><input class="checkboxAll" type="checkbox"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dil</strong></td>
+                        <td><strong>Emma</strong></td>
+                        <td><strong>dil-mma@gmail.com</strong></td>
+                        <td><strong>343-4545</strong></td>
+                        <td><strong>FrontEnd fejlesztő</strong></td>
+                        <td><input class="checkboxAll" type="checkbox"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Meg</strong></td>
+                        <td><strong>Győző</strong></td>
+                        <td><strong>gyozike@gmail.com</strong></td>
+                        <td><strong>121-2121</strong></td>
+                        <td><strong>SCRUM master</strong></td>
+                        <td><input class="checkboxAll" type="checkbox"/></td>
+                    </tr>
+                </tbody>
+                <tr>
+                    <td><button onclick="TableStripedOnOff()" id="Butt" class="btn btn-custom col-md-10">TableStripedOnOff</button></td>
+                    <td><button onclick="DarkModeOnOff()" id="Butt" class="btn btn-custom col-md-10">DarkModeOnOff</button></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <button onclick="activateAll()" id="Butt" class="btn btn-custom col-md-10">Activate</button>
+                        <button onclick="deactivateAll()" id="Butt" class="btn btn-custom col-md-10">Deactivate</button>
+                    </td>
+                </tr>   
+            </table>
+    </div>
+
+    <div class="container">
+        <form id="formCucc">
+            <div class="row mb-2">
+                <div class="col-md-6">
+                    <label for="vezeteknev" class="form-label">Vezetéknév:</label>
+                    <input type="text" id="vezeteknev" class="form-control" placeholder=""/>
+                </div>
+                <div class="col-md-6">
+                    <label for="keresztnev" class="form-label">Keresztnév:</label>
+                    <input type="text" id="keresztnev" class="form-control" placeholder=""/>
+                </div>
+            </div>
+
+            <div class="mb-2">
+                <label for="email" class="form-label">E-mail cím:</label>
+                <input type="email" id="email" class="form-control" placeholder=""/>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Céges mobilszám</label>
+                <div class="input-group">
+                    <span class="input-group-text">+36-30</span>
+                    <input type="text" id="phonenumber" class="form-control" placeholder="123-4567"/>
+                </div>
+            </div>
+
+            <div class="mb-2">
+                <label for="beosztas" class="form-label">Dolgozó beosztása</label>
+                <input type="text" id="beosztas" class="form-control" placeholder="FrontEnd fejlesztő"/>
+            </div>
+
+            <button onclick="addTableRow()" type="button" id="Butt" class="btn btn-custom col-md-11">Adatok feltöltése</button>
+        </form>
+    </div>
+    
+    <script>
+    function activateAll()
+    {
+        const checkboxes = document.querySelectorAll('.checkboxAll')
+        checkboxes.forEach(cb => cb.checked = true)
+    }
+
+    function deactivateAll()
+    {
+        const checkboxes = document.querySelectorAll('.checkboxAll')
+        checkboxes.forEach(cb => cb.checked = false)
+    }
+
+    function TableStripedOnOff()
+    {
+        const table = document.getElementById('tableCucc')
+        table.classList.toggle('table-striped')
+    }
+
+    function DarkModeOnOff()
+    {
+        const table = document.getElementById('tableCucc')
+        table.classList.toggle('table-dark')
+    }
+
+    function addTableRow()
+    {   
+        
+
+        const dataVezeteknev = document.getElementById('vezeteknev')
+        const dataKeresztnev = document.getElementById('keresztnev')
+        const dataEmail = document.getElementById('email')
+        const dataPhoneNumber = document.getElementById('phonenumber')
+        const dataBeosztas = document.getElementById('beosztas')
+
+        if(!dataVezeteknev.value || !dataKeresztnev.value || !dataEmail.value || !dataPhoneNumber.value || !dataBeosztas.value)
+        {
+            alert('Nincs megadva minden adat!')
+            return
+        }
+        else{
+            const tbody = document.querySelector('tbody')
+            const row = document.createElement('tr')
+
+            row.innerHTML = `
+                <td><strong>${dataVezeteknev.value}</strong></td>
+                <td><strong>${dataKeresztnev.value}</strong></td>
+                <td><strong>${dataEmail.value}</strong></td>
+                <td><strong>${dataPhoneNumber.value}</strong></td>
+                <td><strong>${dataBeosztas.value}</strong></td>
+                <td><input class="checkboxAll" type="checkbox"></td>
+            `
+
+            tbody.appendChild(row)
+
+            dataVezeteknev.value = ""
+            dataKeresztnev.value = ""
+            dataEmail.value = ""
+            dataPhoneNumber.value = ""
+            dataBeosztas.value = ""
+        }
+    }
+    </script>
+</body>
+</html>
